@@ -4,19 +4,19 @@
 
 ## 组件概览
 
-### 1. [agent-contract](https://github.com/jiangyilun666/agent-contract) - Agent Semantic Middleware
+### 1. [agent-contract](https://github.com/jiangyilun666/agent-contract) - Agent Semantic Middleware (v4.1.0)
 - **能力**：适配 MCP 工具定义（`tools/list`、`server.json` 等输入形态）；使用有界的 DNF/域求解器检查前置/后置条件的逻辑矛盾；提供 fail-closed 的请求阻断和响应检查。
 - **边界**：无法证明复杂的业务算术逻辑；求解器不是完备的形式化证明器；运行时 guard 是库内可选中间件，直接调用业务 handler 仍可绕过，不是协议级强制。
 
-### 2. [agent-supply](https://github.com/jiangyilun666/agent-supply) - 供应链策略引擎
+### 2. [agent-supply](https://github.com/jiangyilun666/agent-supply) - 供应链策略引擎 (v4.2.0)
 - **能力**：以 AST 比对源码能力与 Manifest 权限声明；基于 Levenshtein 距离与仿冒前后缀的 Typosquatting 检测；支持 Ed25519 参考签名、DID 信任策略与本地 Receipt。
 - **边界**：静态 AST 无法拦截动态生成或反射调用；内置的 568 个包名基线是人工维护的快照，不是实时安全数据库；纯 Python 签名仅为参考实现，不适用于生产环境；Receipt 的公共透明性需外部 Rekor/SCITT 服务。
 
-### 3. [agent-sandbox](https://github.com/jiangyilun666/agent-sandbox) - 逻辑沙箱与回执引擎
+### 3. [agent-sandbox](https://github.com/jiangyilun666/agent-sandbox) - 逻辑沙箱与回执引擎 (v5.0.1)
 - **能力**：内存 VFS 劫持以限制文件读写；AST/字节码门禁；API Key 凭据自动掩码；生成带签名的标准化执行回执（Attestation）。
 - **边界**：这不是 VM 或 gVisor，不提供内核级隔离；无法拦截已加载 Native C 扩展的裸系统调用；审计 hook 只用于观测，不是安全边界。
 
-### 4. [agent-deal](https://github.com/jiangyilun666/agent-deal) - 状态机与争议托管
+### 4. [agent-deal](https://github.com/jiangyilun666/agent-deal) - 状态机与争议托管 (v2.0.1)
 - **能力**：SCITT-shaped 的回执/争议状态机参考实现；强制事件 Ed25519 签名；RFC 8785 (JCS) 规范化；基于 Merkle Tree 的离线锚定校验；基于真实执行回执的谓词验证。
 - **边界**：这是 SCITT-shaped 的参考实现，不是经 IETF 认证或一致性测试的 SCITT 实现；不是分布式共识网络（无 BFT、无 P2P 同步）；不涉及真实资金流转与法币清算，默认 `MockLedger` 只记流水；网络级强制需要上层网关配合，当前实现是单节点状态机参考。
 
