@@ -17,7 +17,7 @@
 - **边界**：这不是 VM 或 gVisor，不提供内核级隔离；无法拦截已加载 Native C 扩展的裸系统调用；审计 hook 只用于观测，不是安全边界。
 
 ### 4. [agent-deal](https://github.com/jiangyilun666/agent-deal) - 状态机与争议托管
-- **能力**：对齐 IETF SCITT Profile 的参考实现；强制事件 Ed25519 签名；RFC 8785 (JCS) 规范化；基于 Merkle Tree 的离线锚定校验；基于真实执行回执的谓词验证。
+- **能力**：SCITT-shaped 的回执/争议状态机参考实现；强制事件 Ed25519 签名；RFC 8785 (JCS) 规范化；基于 Merkle Tree 的离线锚定校验；基于真实执行回执的谓词验证。
 - **边界**：这是 SCITT-shaped 的参考实现，不是经 IETF 认证或一致性测试的 SCITT 实现；不是分布式共识网络（无 BFT、无 P2P 同步）；不涉及真实资金流转与法币清算，默认 `MockLedger` 只记流水；网络级强制需要上层网关配合，当前实现是单节点状态机参考。
 
 ## 设计原则
