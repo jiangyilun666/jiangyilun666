@@ -52,7 +52,7 @@ def main() -> int:
         {
             "description": (
                 "Building the Agent Trust Stack. Zero-dependency trust "
-                "infrastructure for the Agentic Economy."
+                "framework for the Agentic Economy."
             )
         },
     )
