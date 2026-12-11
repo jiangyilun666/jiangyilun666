@@ -5,7 +5,7 @@ Run with a token that has Administration/Metadata write permission:
 
     GITHUB_TOKEN=github_pat_... python scripts/update-github-metadata.py
 
-The script is idempotent and only writes the three fields listed below.
+The script is idempotent and only writes the fields listed below.
 """
 
 from __future__ import annotations
@@ -51,9 +51,23 @@ def main() -> int:
         f"/repos/{OWNER}/{OWNER}",
         {
             "description": (
-                "Building the Agent Trust Stack. Zero-dependency verifiable "
+                "Building the Agent Trust Stack. Zero-dependency trust "
                 "infrastructure for the Agentic Economy."
             )
+        },
+    )
+    request(
+        "PUT",
+        f"/repos/{OWNER}/{OWNER}/topics",
+        {
+            "names": [
+                "agentic-economy",
+                "ai-agents",
+                "agentic-workflow",
+                "supply-chain",
+                "ai-security",
+                "zero-dependency",
+            ]
         },
     )
     request(

@@ -16,12 +16,12 @@
 - **能力**：内存 VFS 劫持以限制文件读写；AST/字节码门禁；API Key 凭据自动掩码；生成可选的带签名执行回执（Attestation，默认无签名，需调用 `sign_attestation`）。
 - **边界**：这不是 VM 或 gVisor，不提供内核级隔离；无法拦截已加载 Native C 扩展的裸系统调用；审计 hook 只用于观测，不是安全边界。
 
-### 4. [agent-deal](https://github.com/jiangyilun666/agent-deal) - 状态机与争议托管 (v2.1.0)
+### 4. [agent-deal](https://github.com/jiangyilun666/agent-deal) - 状态机与争议托管 (v2.1.1)
 - **能力**：SCITT-shaped 的回执/争议状态机参考实现；强制事件 Ed25519 签名；RFC 8785 (JCS) 规范化；基于 Merkle Tree 的离线锚定校验；基于真实执行回执的谓词验证。
 - **边界**：这是 SCITT-shaped 的参考实现，不是经 IETF 认证或一致性测试的 SCITT 实现；不是分布式共识网络（无 BFT、无 P2P 同步）；不涉及真实资金流转与法币清算，默认 `MockLedger` 只记流水；网络级强制需要上层网关配合，当前实现是单节点状态机参考。
 
 ## 设计原则
 
-- **Fail-Closed**：在遇到未验证条件或权限不足时，默认拒绝执行（需显式配置，例如 supply 的 `--fail-on-unknown`，sandbox 的 `allow_degraded` 例外）。
+- **Fail-Closed**：在遇到未验证条件或权限不足时，默认拒绝执行（需显式配置，例如 supply 真正的例外是 `--ignore-unknown`，sandbox 的例外是 `allow_degraded`）。
 - **Explicit Boundaries**：在 README 中明确标注已知安全限制与非目标。
 - **Zero Runtime Dependencies**：仅依赖 Python 标准库，降低供应链攻击面与审计成本。
