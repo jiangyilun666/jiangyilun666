@@ -51,8 +51,9 @@ def main() -> int:
         f"/repos/{OWNER}/{OWNER}",
         {
             "description": (
-                "Building the Agent Trust Stack. Zero-dependency trust "
-                "framework for the Agentic Economy."
+                "Building trust and evidence infrastructure for AI agents: "
+                "ATS (Agent Trust Stack, V1) and OMNI. Zero-dependency reference "
+                "implementations, honest boundaries, preview software."
             )
         },
     )
@@ -97,6 +98,26 @@ def main() -> int:
             ]
         },
     )
+    descriptions = {
+        "agent-contract": (
+            "ATS V1: Agent Semantic Middleware. MCP adapter, bounded formal "
+            "verification of contract conditions, and runtime guards. Python, zero dependencies."
+        ),
+        "agent-supply": (
+            "ATS V1: skill/MCP supply-chain audit. AST + static taint/dataflow + "
+            "cross-file call graph, typosquatting detection, offline advisories, optional Ed25519-signed attestation."
+        ),
+        "agent-sandbox": (
+            "ATS V1: in-process logical sandbox and policy attestation engine for Python agents "
+            "(memory VFS, AST/bytecode gates, credential masking). Not a VM or kernel sandbox."
+        ),
+        "agent-deal": (
+            "ATS V1: settlement and dispute receipt state machine (SCITT-shaped reference) with "
+            "Ed25519-signed events, JCS canonicalisation, Merkle anchoring and a local web demo."
+        ),
+    }
+    for repo, description in descriptions.items():
+        request("PATCH", f"/repos/{OWNER}/{repo}", {"description": description})
     print("Metadata updated.")
     return 0
 
