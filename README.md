@@ -7,7 +7,7 @@
 
 > **新 Demo（TrustGate — MCP 信任平面）**：<https://aetherj.xin/trustgate/> —— **一行 MCP 配置 + 一份按真实工具名写的策略**，把每次工具调用变成**先决定、再执行**的六层策略决定（急停 / 目录 / 参数红线 / 跨调用污点 / 签名审批 / 放行），被拒或待审批的调用**绝不转发**；每个决定留下可离线重放、可独立验证的签名证据（Node / 独立 Python / 浏览器三端验证，7 种篡改 7/7 被拒）。**真实官方 filesystem server 实测**：`read_file(README.md)` 放行、`read_file(.ssh/id_rsa)` 被网关 `RED_LINE_DENIED` 拦下（未转发）、Node/Python `3/3` 复现；模板 `policies/filesystem-official.json` 已附。源码：[trustgate](https://github.com/jiangyilun666/trustgate)。
 > **新 Demo（MCP 工具投毒检测）**：<https://aetherj.xin/mcp-tool-poisoning-audit/> —— 不运行被审计代码，把 MCP 工具的「声明 vs 代码实际行为」变成可复核、可验签的证据；含在线审计台、真实 `agent-supply` 输出、技术长文与启发式实验区。源码：[mcp-tool-poisoning-audit](https://github.com/jiangyilun666/mcp-tool-poisoning-audit)。
-> **宣传站（v4，可交互）**：<https://aetherj.xin/>（自定义域名） —— 初始页、7.2 秒片头、试闸门、验证实验台、**OMNI 虚拟体验**（自动填入「你是什么？」「你能干什么？」，可亲手点审批 / 触发拦截）、真实界面展示与结尾名片；源码在 [jiangyilun666/jiangyilun666.github.io](https://github.com/jiangyilun666/jiangyilun666.github.io)。
+> **宣传站（v5，开源透明档案）**：<https://aetherj.xin/>（自定义域名） —— 保留 v4 的 7.2 秒片头、OMNI 虚拟体验、试闸门、验证实验台与结尾名片，新增 **CHAPTER II · BUILD IN PUBLIC（20 个大型区域）**：数据墙、数据复验面板（每条数字「点此复验」→ GitHub Actions / 复跑命令）、项目矩阵（14 仓库）、Devlog、Changelog（含「删掉假实现」）、Roadmap（✅/🔄/⬜）、架构图、诚实对比、谁该用、5 分钟上手、威胁模型、术语表、FAQ、联系与支持（公开邮箱 3688079239@qq.com；爱发电赞助通道申请中，仅占位未开通）；另含 Mega Menu / 移动目录 / 章节轨 / RSS。源码：[jiangyilun666/jiangyilun666.github.io](https://github.com/jiangyilun666/jiangyilun666.github.io)。
 
 > **先读这一句**：这里没有「行业标准」或「已通过第三方审计」的宣称。ATS 是 **V1 参考实现**；OMNI 是 **preview 预发布**（没有签名安装包、没有自动更新）。所有测试/验证数字都可以在仓库里复跑，所有已知边界都写在每个仓库的 README、`SECURITY.md`、`KNOWN_ISSUES.md` 或 `SPEC.md` 里。
 
