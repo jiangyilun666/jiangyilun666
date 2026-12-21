@@ -197,6 +197,29 @@ Evidence Pack v2 → 离线验证（TS/WebCrypto 参考实现 与 纯 Python 标
 4. **Evidence over Claims**：用测试、向量、验证报告和可复跑的命令说话；不靠口号定义赛道。
 5. **Small and Auditable**：核心文件尽量短、职责单一，让接手的人能读懂而不是猜。
 
+## 安全基线与第三方信号（2026-12-21）
+
+> 14 个公开仓库完成了一轮**免费、可复验**的安全加固与自检：GitHub 官方安全功能（私有漏洞报告 **14/14**、Dependabot alerts/security updates **14/14**、CodeQL **14/14**、secret scanning + push protection **14/14**、分支保护 **14/14**、`SECURITY.md`/`dependabot.yml`/Scorecard/扫描工作流 14/14；分支保护保留 admin 绕过，报告里写明）+ OpenSSF Scorecard + 五件套本地扫描（semgrep / gitleaks / trivy / osv-scanner / pip-audit）。
+> **完整、诚实的报告：**[SECURITY-REPORT.md](SECURITY-REPORT.md)。**这不是第三方审计**；Scorecard 分数 5.3–6.4，结构性扣分（Branch-Protection 因 action token 不可读显示 `-1`、SAST、Code-Review、Fuzzing、CII 等）逐条解释；**仍有开放问题**：`omni` 的 Electron/tar 等 dev 依赖债（OSV 81 条；Dependabot PR 开放未自动合并）、`agent-supply` 的故意不安全示例夹具、`agent-deal` 历史里的旧 pytest 产物（无密钥，未重写历史）。
+> 安全报告请按各仓库 `SECURITY.md` 私下提交（Private vulnerability reporting，或邮箱 3688079239@qq.com）；**不要在公开 issue 贴利用细节或密钥**。扫描数字是 2026-12-21 的工具基线，覆盖限制（无 DAST/无 LLM 红队/多数仓库无 lockfile 等）见报告 §3。
+
+| 仓库 | OpenSSF Scorecard（第三方） | 本地扫描摘要（自检） |
+| --- | --- | --- |
+| [agent-contract](https://github.com/jiangyilun666/agent-contract) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/agent-contract/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/agent-contract) | 0 findings |
+| [agent-deal](https://github.com/jiangyilun666/agent-deal) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/agent-deal/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/agent-deal) | 0 findings（初次 702 条全为 did:key/测试夹具，已审阅允许；历史含旧 pytest 产物，无密钥） |
+| [agent-sandbox](https://github.com/jiangyilun666/agent-sandbox) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/agent-sandbox/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/agent-sandbox) | 0 secrets；5 条 semgrep warning（pickle/exec，已审阅，逻辑沙箱语义） |
+| [agent-supply](https://github.com/jiangyilun666/agent-supply) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/agent-supply/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/agent-supply) | 0 findings；6 条 OSV 仅在故意不安全的示例夹具 |
+| [omni](https://github.com/jiangyilun666/omni) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/omni/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/omni) | **81 OSV advisories / 10 包开放**（Electron 46、tar 22 等；Dependabot PR 未自动合并） |
+| [omni-guard](https://github.com/jiangyilun666/omni-guard) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/omni-guard/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/omni-guard) | 0 findings |
+| [omni-receipt](https://github.com/jiangyilun666/omni-receipt) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/omni-receipt/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/omni-receipt) | 0 findings（vectors/ 测试签名密钥已审阅允许） |
+| [omni-trust](https://github.com/jiangyilun666/omni-trust) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/omni-trust/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/omni-trust) | 0 findings |
+| [omni-model-sign](https://github.com/jiangyilun666/omni-model-sign) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/omni-model-sign/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/omni-model-sign) | 0 findings |
+| [omni-connector-contract](https://github.com/jiangyilun666/omni-connector-contract) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/omni-connector-contract/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/omni-connector-contract) | 0 findings |
+| [omni-evidence-demo](https://github.com/jiangyilun666/omni-evidence-demo) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/omni-evidence-demo/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/omni-evidence-demo) | 0 findings |
+| [trustgate](https://github.com/jiangyilun666/trustgate) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/trustgate/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/trustgate) | 0 findings |
+| [mcp-tool-poisoning-audit](https://github.com/jiangyilun666/mcp-tool-poisoning-audit) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/mcp-tool-poisoning-audit/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/mcp-tool-poisoning-audit) | 0 secrets；2 条 semgrep 命中（故意投毒样本，已审阅） |
+| [jiangyilun666.github.io](https://github.com/jiangyilun666/jiangyilun666.github.io) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/jiangyilun666.github.io/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/jiangyilun666.github.io) | 0 findings（静态站；无后端） |
+
 ## 联系与许可
 
 - GitHub：[@jiangyilun666](https://github.com/jiangyilun666)
