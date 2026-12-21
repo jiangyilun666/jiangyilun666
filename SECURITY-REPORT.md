@@ -36,20 +36,20 @@ Scores below are the public **OpenSSF Scorecard** results (18 checks) as returne
 
 | Repository | Score | SAST | Branch-Protection | Security-Policy | Pinned-Deps | Vulnerabilities |
 | --- | --- | --- | --- | --- | --- | --- |
-| agent-contract | 6.0 | 0 | -1 | 10 | 4 | 10 |
-| agent-deal | 5.9 | 0 | -1 | 10 | 3 | 10 |
-| agent-sandbox | 6.1 | 0 | -1 | 10 | 5 | 10 |
-| agent-supply | 5.8 | 0 | -1 | 10 | 5 | **7** |
-| omni | **5.3** | 0 | -1 | 10 | 7 | **0** |
-| omni-guard | 6.4 | 0 | -1 | 10 | 10 | 10 |
-| omni-receipt | 6.4 | 0 | -1 | 10 | 10 | 10 |
-| omni-trust | 6.4 | 0 | -1 | 10 | 10 | 10 |
-| omni-model-sign | 6.4 | 0 | -1 | 10 | 10 | 10 |
-| omni-connector-contract | 6.4 | 0 | -1 | 10 | 10 | 10 |
-| omni-evidence-demo | 6.4 | 0 | -1 | 10 | 10 | 10 |
-| trustgate | 6.4 | 0 | -1 | 10 | 10 | 10 |
-| mcp-tool-poisoning-audit | 6.4 | 0 | -1 | 10 | 10 | 10 |
-| jiangyilun666.github.io | 6.1 | 0 | -1 | 10 | 10 | 10 |
+| [agent-contract](https://github.com/jiangyilun666/agent-contract) | 6.0 | 0 | -1 | 10 | 4 | 10 |
+| [agent-deal](https://github.com/jiangyilun666/agent-deal) | 5.9 | 0 | -1 | 10 | 3 | 10 |
+| [agent-sandbox](https://github.com/jiangyilun666/agent-sandbox) | 6.1 | 0 | -1 | 10 | 5 | 10 |
+| [agent-supply](https://github.com/jiangyilun666/agent-supply) | 5.8 | 0 | -1 | 10 | 5 | **7** |
+| [omni](https://github.com/jiangyilun666/omni) | **5.3** | 0 | -1 | 10 | 7 | **0** |
+| [omni-guard](https://github.com/jiangyilun666/omni-guard) | 6.4 | 0 | -1 | 10 | 10 | 10 |
+| [omni-receipt](https://github.com/jiangyilun666/omni-receipt) | 6.4 | 0 | -1 | 10 | 10 | 10 |
+| [omni-trust](https://github.com/jiangyilun666/omni-trust) | 6.4 | 0 | -1 | 10 | 10 | 10 |
+| [omni-model-sign](https://github.com/jiangyilun666/omni-model-sign) | 6.4 | 0 | -1 | 10 | 10 | 10 |
+| [omni-connector-contract](https://github.com/jiangyilun666/omni-connector-contract) | 6.4 | 0 | -1 | 10 | 10 | 10 |
+| [omni-evidence-demo](https://github.com/jiangyilun666/omni-evidence-demo) | 6.4 | 0 | -1 | 10 | 10 | 10 |
+| [trustgate](https://github.com/jiangyilun666/trustgate) | 6.4 | 0 | -1 | 10 | 10 | 10 |
+| [mcp-tool-poisoning-audit](https://github.com/jiangyilun666/mcp-tool-poisoning-audit) | 6.4 | 0 | -1 | 10 | 10 | 10 |
+| [jiangyilun666.github.io](https://github.com/jiangyilun666/jiangyilun666.github.io) | 6.1 | 0 | -1 | 10 | 10 | 10 |
 
 **Do not read a 6.4 as "mostly secure" or a 0 as "no controls".** The low/inconclusive checks are structural and explained:
 
