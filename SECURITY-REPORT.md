@@ -118,7 +118,7 @@ Initial raw gitleaks hits were reviewed manually; all were test/demo material an
 - `agent-deal`: 702 `generic-api-key` false positives on deterministic `did:key:z6Mk…` identities and golden/pytest fixtures → allowlist regex `z6Mk…` + `pytest-of-*`; rescan 0. Its untracked 81 MB local `pytest-of-32824/` was deleted; older `pytest-of-*` artefacts remain in git history (no secrets; history not rewritten).
 - `agent-sandbox`: 10 hits — fake `sk-proj-…` / `AKIA…` / `ghp_…` values in `tests/test_credentials.py` and README examples → exact allowlist; rescan 0.
 - `agent-supply`: 1 hit — example `did:key` in tests → regex allowlist; rescan 0.
-- `omni-guard`: 1 hit — deliberate `?token=abcdef123456` in `test/redlines.test.ts` → path allowlist; rescan 0.
+- `omni-guard`: 1 hit — a deliberate secret-shaped query token in `test/redlines.test.ts` → path allowlist + exact regex for the reviewed test literal; rescan 0. The literal was removed from the report text (the history still contains the test string; the allowlist covers only that reviewed test token).
 - `omni-receipt`: 41 hits — public test signing keys/vectors under `vectors/` → path allowlist; rescan 0.
 - `omni` already had its own `.gitleaks.toml` and produced 0 hits; no change.
 
