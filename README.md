@@ -220,6 +220,14 @@ Evidence Pack v2 → 离线验证（TS/WebCrypto 参考实现 与 纯 Python 标
 | [mcp-tool-poisoning-audit](https://github.com/jiangyilun666/mcp-tool-poisoning-audit) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/mcp-tool-poisoning-audit/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/mcp-tool-poisoning-audit) | 0 secrets；2 条 semgrep 命中（故意投毒样本，已审阅） |
 | [jiangyilun666.github.io](https://github.com/jiangyilun666/jiangyilun666.github.io) | [![Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/jiangyilun666.github.io/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/jiangyilun666.github.io) | 0 findings（静态站；无后端） |
 
+### 重点深挖（2026-12-22）：omni-guard × TrustGate
+
+把「有界形式化验证的行动守卫」和「MCP 协议入口」焊成一个可验证的运行时层；`agent-supply` / `omni-receipt` 维持，`agent-sandbox` / `agent-deal` 冻结。
+
+- **[omni-guard 0.4.0](https://github.com/jiangyilun666/omni-guard)**：资源状态绑定审批（TOCTOU v2，`stateDigest` / `APPR_STATE_CHANGED`）；零依赖 MCP stdio server（`guard_evaluate` + `guard_verify`）；审批状态机形式化扩至 3 场景 / 12,592 sequences / 50,368 transitions / **9 invariants** / 3 negative controls；84 tests。
+- **[TrustGate 0.2.0](https://github.com/jiangyilun666/trustgate)**：可选 **verified-guard 层**，MCP 运行时在六层后执行 vendored omni-guard 0.4.0 内核；只能收紧（`GUARD_BLOCKED` 或升级为 `APPROVAL_REQUIRED`），证据绑定 attestation contentDigest 与 guard config 摘要；Node/浏览器验证器重放 guard 内核，Python 校验绑定并组合记录裁决（不重放 JS 内核）；demo 已启用，28 tests；[在线 Demo](https://aetherj.xin/trustgate/)。
+- **边界**：形式化是**声明有限域上的有界模型检查**，不是通用证明；TrustGate 的 guard 层不回灌其跨调用 taint / 签名审批语义，两份配置独立（guard 只收紧不放宽）；两者都仍是未经第三方审计的 preview。详见 [omni-guard VERIFICATION.md](https://github.com/jiangyilun666/omni-guard/blob/main/VERIFICATION.md) 与 [TrustGate SPEC §10](https://github.com/jiangyilun666/trustgate/blob/main/SPEC.md)。
+
 ## 联系与许可
 
 - GitHub：[@jiangyilun666](https://github.com/jiangyilun666)
