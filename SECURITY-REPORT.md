@@ -36,31 +36,31 @@ Scores below are the public **OpenSSF Scorecard** results (18 checks) as returne
 
 | Repository | Score | SAST | Branch-Protection | Security-Policy | Pinned-Deps | Vulnerabilities |
 | --- | --- | --- | --- | --- | --- | --- |
-| [agent-contract](https://github.com/jiangyilun666/agent-contract) | 6.4 | 0 | -1 | 10 | 4 | 10 |
-| [agent-deal](https://github.com/jiangyilun666/agent-deal) | 6.6 | 0 | -1 | 10 | 3 | 10 |
-| [agent-sandbox](https://github.com/jiangyilun666/agent-sandbox) | 6.8 | 0 | -1 | 10 | 5 | 10 |
-| [agent-supply](https://github.com/jiangyilun666/agent-supply) | 6.5 | 0 | -1 | 10 | 5 | 7 |
-| [omni](https://github.com/jiangyilun666/omni) | 5.8 | 0 | -1 | 10 | 7 | 0 |
-| [omni-guard](https://github.com/jiangyilun666/omni-guard) | 7.1 | 0 | -1 | 10 | 10 | 10 |
-| [omni-receipt](https://github.com/jiangyilun666/omni-receipt) | 7.1 | 0 | -1 | 10 | 10 | 10 |
-| [omni-trust](https://github.com/jiangyilun666/omni-trust) | 7.1 | 0 | -1 | 10 | 10 | 10 |
-| [omni-model-sign](https://github.com/jiangyilun666/omni-model-sign) | 7.1 | 0 | -1 | 10 | 10 | 10 |
-| [omni-connector-contract](https://github.com/jiangyilun666/omni-connector-contract) | 7.1 | 0 | -1 | 10 | 10 | 10 |
-| [omni-evidence-demo](https://github.com/jiangyilun666/omni-evidence-demo) | 7.1 | 0 | -1 | 10 | 10 | 10 |
-| [trustgate](https://github.com/jiangyilun666/trustgate) | 6.8 | 0 | -1 | 10 | 10 | 10 |
+| [agent-contract](https://github.com/jiangyilun666/agent-contract) | 6.4 | 10 | -1 | 10 | 4 | 10 |
+| [agent-deal](https://github.com/jiangyilun666/agent-deal) | 6.6 | 10 | -1 | 10 | 3 | 10 |
+| [agent-sandbox](https://github.com/jiangyilun666/agent-sandbox) | 6.8 | 10 | -1 | 10 | 5 | 10 |
+| [agent-supply](https://github.com/jiangyilun666/agent-supply) | 6.5 | 10 | -1 | 10 | 5 | 7 |
+| [omni](https://github.com/jiangyilun666/omni) | 6.6 | 6 | -1 | 10 | 7 | 9 |
+| [omni-guard](https://github.com/jiangyilun666/omni-guard) | 7.1 | 10 | -1 | 10 | 10 | 10 |
+| [omni-receipt](https://github.com/jiangyilun666/omni-receipt) | 7.1 | 10 | -1 | 10 | 10 | 10 |
+| [omni-trust](https://github.com/jiangyilun666/omni-trust) | 7.1 | 10 | -1 | 10 | 10 | 10 |
+| [omni-model-sign](https://github.com/jiangyilun666/omni-model-sign) | 7.1 | 10 | -1 | 10 | 10 | 10 |
+| [omni-connector-contract](https://github.com/jiangyilun666/omni-connector-contract) | 7.1 | 10 | -1 | 10 | 10 | 10 |
+| [omni-evidence-demo](https://github.com/jiangyilun666/omni-evidence-demo) | 7.1 | 10 | -1 | 10 | 10 | 10 |
+| [trustgate](https://github.com/jiangyilun666/trustgate) | 6.8 | 10 | -1 | 10 | 10 | 10 |
 | [mcp-tool-poisoning-audit](https://github.com/jiangyilun666/mcp-tool-poisoning-audit) | 6.4 | 0 | -1 | 10 | 10 | 10 |
 | [jiangyilun666.github.io](https://github.com/jiangyilun666/jiangyilun666.github.io) | 6.1 | 0 | -1 | 10 | 10 | 10 |
 
-**Do not read a 6.4 as "mostly secure" or a 0 as "no controls".** The low/inconclusive checks are structural and explained:
+**Do not read a 7.1 as "mostly secure" or a 0 as "no controls".** The low/inconclusive checks are structural and explained:
 
 - **Branch-Protection `-1` (inconclusive)**: Scorecard's action token cannot read legacy branch protection for these repositories (`internal error: some github tokens can...`). Branch protection **is enabled** on all 14 (verified via GitHub API; see §1). The `-1` is a Scorecard measurement limitation, not absence of protection; we did not add a broad PAT to the public workflow to make the number look better.
-- **SAST `0`**: CodeQL default setup is configured and analyses complete successfully on every repository (workflow `CodeQL`), but Scorecard's SAST check reports `no SAST tool detected` / `no pull requests merged` for this configuration. We did not disable default setup to install a custom workflow just to satisfy the check; CodeQL is running. This remains a Scorecard measurement gap.
+- **SAST**: after the post-baseline PR merges, Scorecard now detects SAST and scores **10** on 11 repositories (agent-contract, agent-deal, agent-sandbox, agent-supply, omni-guard, omni-receipt, omni-trust, omni-model-sign, omni-connector-contract, omni-evidence-demo, trustgate), **6** on `omni`, and **0** on `mcp-tool-poisoning-audit` and the static site (`jiangyilun666.github.io`). CodeQL default setup is configured and its analyses complete on all 14. Before those PRs the check reported `no SAST tool detected` / `no pull requests merged`; the earlier baseline values in this report were stale. This is now a detected control, not a gap, on the 11+1 repos.
 - **Security-Policy**: 10/10 on all repos (PVR + SECURITY.md + fallback email). 
 - **Pinned-Dependencies**: 10/10 where the only dependencies are pinned Actions; lower on repos whose CI runs `pip install`/`npm install` commands that are not hash-pinned (the Actions themselves are pinned to SHAs). Hash-pinning every Python/npm install is a separate supply-chain project; not done here.
-- **Vulnerabilities `0` on `omni`**: Scorecard's OSV snapshot finds open advisories in `omni`'s `pnpm-lock.yaml` (see §3). "0" here is the Scorecard *check score* (0 = many vulnerabilities), not "zero vulnerabilities". 
+- **Vulnerabilities `9` on `omni`**: OpenSSF's current snapshot finds **one** open advisory (`plist 3.1.0`, build-time electron-builder; upstream-blocked, see §3.1). `9` (not `10`) reflects that single advisory; the previous `0` reflected 33+ open advisories. This is a real deduction, not a clean bill.
 - **Vulnerabilities `7` on `agent-supply`**: flags `examples/requirements/insecure-requirements.txt`, a deliberately insecure example fixture (see §3).
-- **Maintained 0 / Contributors 0 / Code-Review 0 / Fuzzing 0 / CII-Best-Practices 0 / Signed-Releases -1 / CI-Tests -1 / Packaging -1**: these repos are young (<90 days), solo-maintained, with no merged PRs, no signed releases, no fuzzing campaign, and no CII badge. We did not manufacture these; they are real open work.
-- The scores **improved** from the pre-hardening run (e.g. omni 4.2→5.8, omni-* 5.3→7.1, trustgate 5.6→6.8) through PVR, CodeQL, SECURITY.md, dependabot.yml, pinned Actions, branch protection, and the post-baseline Dependabot merges (the values above include those merges). We report both the improvement and the remaining ceilings.
+- **Maintained 0 / Contributors 0 / Code-Review 0 / Fuzzing 0 / CII-Best-Practices 0 / Signed-Releases -1 / Packaging -1**: these repos are young (<90 days), solo-maintained, with **no externally approved reviews** (PR merges were admin/self-merged), no signed releases, no fuzzing campaign and no CII badge. We did not manufacture these; they are real open work.
+- The scores **improved** from the pre-hardening run (e.g. omni 4.2→6.6, omni-* 5.3→7.1, trustgate 5.6→6.8) through PVR, CodeQL, SECURITY.md, dependabot.yml, pinned Actions, branch protection, the post-baseline Dependabot PR merges, the vitest 4 migration and the targeted tar/minimatch/semver overrides (the values above include all of those). We report both the improvement and the remaining ceilings.
 
 ---
 
@@ -74,7 +74,7 @@ Scores below are the public **OpenSSF Scorecard** results (18 checks) as returne
 | agent-deal | 0 | 0 (raw 702, all DIDs/fixtures) | 0 | N/A | 0 | history contains old `pytest-of-*` artefacts (no secrets; not rewritten) |
 | agent-sandbox | 5 warnings (reviewed) | 0 (raw 10, test tokens) | 0 | N/A | 0 | semgrep warnings accepted by design |
 | agent-supply | 0 | 0 (raw 1, test DID) | 0 | 6 / 2 pkgs in intentional insecure fixture | 0 | deliberate example fixture only |
-| omni | 0 | 0 | 0 | **33 / 8 pkgs — open** | N/A | **remaining dependency debt** (81→33 after Electron 42; see below) |
+| omni | 0 | 0 | 0 | **1 / 1 pkg — open** | N/A | **`plist 3.1.0` only** (81→33→1; build-time electron-builder, upstream-blocked; see below) |
 | omni-guard | 0 | 0 (raw 1, test fixture) | 0 | N/A | N/A | — |
 | omni-receipt | 0 | 0 (raw 41, public test vectors) | 0 | N/A | N/A | — |
 | omni-trust | 0 | 0 | 0 | N/A | N/A | — |
@@ -85,29 +85,31 @@ Scores below are the public **OpenSSF Scorecard** results (18 checks) as returne
 | mcp-tool-poisoning-audit | 2 (deliberate poisoned sample) | 0 | 0 | N/A | N/A | sample findings expected |
 | jiangyilun666.github.io | 0 | 0 | 0 | N/A | N/A | — |
 
-"N/A (no lockfile)" is not a clean bill of health, but the dependency surface is smaller than it looks: **only `omni` has a real dependency tree** (React/Electron/Vite/Vitest) and it already has a committed `pnpm-lock.yaml` (updated by the Electron upgrade). Every other JS repository has **no `dependencies`/`devDependencies`** in `package.json` (0 packages), and the four Python repositories declare **`dependencies = []`** — only dev tools (`pytest`, `ruff`, `mypy`, etc.) are declared as ranges and managed by Dependabot. No meaningless empty lockfile was added for zero-dependency repos; if a dependency is added later, add a lockfile and wire it into CI. Python `pip-audit` still audits the resolved install environment.
+"N/A (no lockfile)" is not a clean bill of health, but the dependency surface is smaller than it looks: **only `omni` has a real dependency tree** (React/Electron/Vite/Vitest) and it already has a committed `pnpm-lock.yaml` (updated by the Electron upgrade). Every other JS repository has **no `dependencies`/`devDependencies`** in `package.json` (0 packages), and the four Python repositories declare **`dependencies = []`** — only dev tools (`pytest`, `ruff`, `mypy`, etc.) are declared as ranges and managed by Dependabot. No meaningless empty lockfile was added for zero-dependency repos; if a dependency is added later, add a lockfile and wire it into CI. `pnpm-workspace.yaml` now also carries pnpm 12's `overrides` (pnpm 12 no longer reads `pnpm.overrides` from `package.json`). Python `pip-audit` still audits the resolved install environment.
 
-### 3.1 `omni` — open dependency debt reduced 81 → 33
+### 3.1 `omni` — 81 → 33 → 1: vitest 4 + targeted overrides; `plist` upstream-blocked
 
-After the baseline, Dependabot PRs were reviewed and merged where CI was green:
+Progression of open OSV advisories on `omni` (public `Security scan` artifacts, gitleaks stayed 0 throughout):
 
-- **merged** `omni`: #2 `electron` 33.4.11 → 42.11.16 (CI verify/e2e/a11y green), #3 `github-actions` group (CI green), #5 `@types/react` 19.3.3 → 19.3.4 (CI green);
-- **merged** (other repos): agent-deal #1; agent-sandbox #1/#2; agent-supply #1; agent-contract #1 (the only failure was two cancelled macOS jobs, rerun green before merge); omni-guard #1; omni-receipt #1; omni-trust #1; omni-model-sign #1; omni-connector-contract #1; omni-evidence-demo #1; trustgate #1 (Pages deploy green).
-- **open / not merged**: `omni` #1 `vitest` 3.2.7 → 4.1.11 — CI fails (e2e + verify), left for a real migration; `omni` #4 (7-package group) was closed and recreated/split by changing `dependabot.yml` to group npm **minor/patch only** (majors stay separate); new major PRs (Electron 42→45, Vite 7→8, TypeScript 5→7, @types/node 22→26, plugin-react 5→6, …) are for maintainer review, not auto-merge. `omni` CI on main passed after the Electron merge; the later @types/react merge triggers the usual re-run.
+| Point on 2026-12-21/22 | OSV advisories | Packages |
+| --- | --- | --- |
+| baseline (Electron 33) | 81 | 10 |
+| after Electron 42 (#2) | 33 | 8 |
+| after vitest 4 (#1, commit `76ec845`) | 28 | 5 (minimatch ×2, plist, semver, tar) |
+| after overrides (#6, commit `fa914a1`) | **1** | **plist 3.1.0** (GHSA-rwwr-mcmf-whxp) |
 
-Remaining OSV-Scanner advisories after Electron 42 (scan run `50807553285`): **33 advisories across 8 packages**:
+What was done:
 
-| Package | Version | Advisories | Fixed version(s) per OSV |
-| --- | --- | --- | --- |
-| tar | 7.5.24 | 22 | 8.0.0 / 8.0.2 (major) |
-| minimatch | 10.2.6, 9.0.9 | 2 + 2 | 11.0.1 / 11.0.8 (major) |
-| @vitest/mocker | 3.2.7 | 2 | 4.1.11+ (major) |
-| tinypool | 1.1.1 | 2 | 2.1.1+ (major) |
-| glob | 7.2.3 | 1 | 14.0.6 (major) |
-| semver | 7.7.4 | 1 | 7.8.6 (minor) |
-| vitest | 3.2.7 | 1 | 4.1.11 / 5.x (major) |
+- **vitest 3.2.7 → 4.1.12** (PR #1): fixed the migration issues Dependabot's PR had — vitest 4 removed the `basic` reporter, used by `test:e2e*` scripts and `tools/gen-machines.mjs`; those now use `dot`. Local `typecheck`, **961 tests**, `e2e:mock`, docs/machines and `vite build` pass; PR CI (verify / e2e / a11y / secret scanning) green; merged as `76ec845`. Vitest 4 removes the old `@vitest/mocker`, `tinypool` and `vitest` advisories.
+- **Targeted overrides** in `pnpm-workspace.yaml` (PR #6, `fa914a1`): `semver@7.7.4 → 7.8.6`, `tar@7.5.24 → 8.1.12`, `minimatch@9.0.9/10.2.6 → 11.0.20`. Locally: `app-builder-lib`, `@electron/universal` and `node-gyp` load; tar 8 / minimatch 11 API smoke tests pass; full local suite + `e2e:mock` + `vite build` pass; PR CI (verify / e2e / a11y) green; merged as `fa914a1`.
+- **Desktop startup regression**: launched Electron 42 with Playwright against the production build (`OMNI_LOAD_BUILD=1`): window loaded `dist/index.html#main`, title `Omni`, first screen screenshot inspected (saved in the repo at `security/desktop-smoke-2026-12-22.png` in `omni`). This is an automated launch + human screenshot check, **not** a full manual interaction regression.
+- Not verified: full `electron-builder --dir` packaging hung on tool downloads in this network (electron-builder cache/winCodeSign), so installer-level packaging under tar 8/minimatch 11 is **not** proven by this pass; the module/API smoke tests and the CI suite are the evidence we have. This limitation is stated rather than hidden.
 
-All remaining advisories are in the **dev/build/test transitive chain** (Vitest 3 and Electron tooling), not production runtime code — but they are real, and a desktop app that ships Electron still merits caution. OSV's fixed versions are majors; **no `pnpm.overrides` were used to force major transitive versions** (that could silently break tooling). The remaining work is a deliberate dev-toolchain migration (Vitest 4/5, tar 8, minimatch 11, glob 14, tinypool 2) with a real regression pass, plus optional `semver` 7.8.6; the failing `omni` #1 is the visible start. Electron 42's merge is backed by CI (verify/e2e/a11y) but **not by a manual desktop UI regression**; that is honestly unverified.
+What remains open:
+
+- **`plist 3.1.0` — GHSA-rwwr-mcmf-whxp** (uncontrolled recursion in the binary property-list parser). Upstream `electron-builder 26.18.0` / `app-builder-lib 26.18.0` pins plist 3.1.0; the fixed `plist 5.0.1` is **ESM-only** (`type: module`, import-only exports), while app-builder-lib loads it with CJS `require("plist")`. Overriding it would break the build; there is no newer electron-builder. Impact is limited to build-time macOS plist parsing, not runtime. 
+- **`glob 7.2.3`** stays because `@electron/asar 3.4.1` (pinned by electron-builder 26.18.0) uses glob 7's callback API and `@electron/asar 4` is ESM-only, incompatible with CJS app-builder-lib. OSV's current snapshot no longer flags glob (the daily DB changed); we did **not** force glob 14. `minimatch 11` was applied only to 9.0.9/10.2.6, keeping `@electron/asar`'s minimatch 3.1.5 (its callable API) intact.
+- No open Dependabot PRs remain after these merges; new major Dependabot PRs (if any) are for review, not auto-merge.
 
 ### 3.2 Reviewed gitleaks allowlists (no real secrets)
 
@@ -144,7 +146,8 @@ Allowlists only cover reviewed test material and are documented in each `.gitlea
 - **CodeQL**: default setup `configured` on all 14; `CodeQL` workflow runs completed successfully on pushes.
 - **Scorecard**: workflow succeeded on all 14; public results fetched from `api.securityscorecards.dev` on 2026-12-21 (table above).
 - **Security scans**: each repo's `Security scan` workflow ran successfully; baseline results match the table (raw artifacts retained 14 days; per-repo reports committed).
-- **CI**: after normalizing markdown encodings to each repository's convention (omni requires UTF-8 **with BOM** + LF for markdown; other repos LF/no BOM) and after the post-baseline Dependabot merges, latest main CI runs were re-checked and are **success** across the CI-bearing repositories: omni (Electron 42), trustgate (Pages deploy), agent-deal, agent-sandbox, agent-supply, omni-guard, omni-receipt, omni-trust, omni-model-sign, omni-connector-contract, omni-evidence-demo. `agent-contract` main CI (run `50809507177`) passed on attempt 2: one `macos-latest / Python 3.12` job was cancelled by the runner and was rerun green; all 9 matrix jobs then succeeded. A README-encoding regression introduced during the badge addition was found by omni's `architecture.test.ts` and fixed.
+- **CI**: after normalizing markdown encodings to each repository's convention (omni requires UTF-8 **with BOM** + LF for markdown; other repos LF/no BOM), after the post-baseline Dependabot merges and after the vitest 4 + override PRs, latest main CI runs are **success** across the CI-bearing repositories. `omni` PR #1 and #6 both passed verify / e2e / a11y / secret scanning and main CI/Security scan passed at `fa914a1`; `agent-contract` main CI (run `50809507177`) passed on attempt 2 after a runner-cancelled macOS/Python 3.12 job was rerun (all 9 matrix jobs green). A README-encoding regression introduced during the badge addition was found by omni's `architecture.test.ts` and fixed.
+- **omni dependency re-verification**: public `Security scan` after #1 → OSV **28**; after #6 → OSV **1** (`plist 3.1.0`), gitleaks 0, semgrep/trivy exit 0. Local Electron 42 startup smoke loaded the production build and the screenshot was inspected (`omni/security/desktop-smoke-2026-12-22.png`); playwright-core + electron binary were installed from npmmirror for this check.
 - **Reproduce locally** (Linux x86_64 automatically installs pinned tools into `security/.tools`; other OS: install same versions manually):
   ```bash
   bash security/reproduce.sh --install
@@ -156,6 +159,6 @@ Allowlists only cover reviewed test material and are documented in each `.gitlea
 
 ## 5. Honest bottom line
 
-This pass **raised the free, verifiable baseline** across all 14 repositories: private reporting, Dependabot, CodeQL, branch protection, dependency-update configs, pinned workflows, Scorecard, and reproducible local scans with public, per-repo triage reports. **It did not make the projects "audited" or "vulnerability-free".** The material open issue is `omni`'s remaining dev-toolchain dependency debt (33 OSV advisories after Electron 42; 81 before; the `vitest` major PR is open and CI-failing, not auto-merged). Structural Scorecard gaps (no PR reviews, no fuzzing, no signed releases, new repos, owner bypass in branch protection, token limitations) are listed rather than hidden. The next security work should be: a deliberate Vitest/tar/minimatch/glob/tinypool major migration with a real regression pass (and preferably a manual desktop UI regression for Electron 42); add lockfiles only where real dependencies are added (only `omni` has a real dependency tree today); revisit the remaining Scorecard structural items.
+This pass **raised the free, verifiable baseline** across all 14 repositories: private reporting, Dependabot, CodeQL, branch protection, dependency-update configs, pinned workflows, Scorecard, and reproducible local scans with public, per-repo triage reports. **It did not make the projects "audited" or "vulnerability-free".** The material open issue is now one **build-time** advisory in `omni` (`plist 3.1.0`, upstream-blocked by electron-builder's ESM/CJS split; down from 81 at baseline). Structural Scorecard gaps (no PR reviews, no fuzzing, no signed releases, new repos, owner bypass in branch protection, token limitations) are listed rather than hidden. The next security work should be: an upstream electron-builder release that moves `plist` to 5.x and `@electron/asar` to 4.x (then re-lock and rescan); a full installer/`electron-builder` packaging pass and a manual desktop interaction regression on a network that can download builder tools; add lockfiles only where real dependencies are added (only `omni` has a real dependency tree today); revisit the remaining Scorecard structural items (approved reviews, fuzzing, signed releases).
 
 *Questions or corrections: open an issue or email 3688079239@qq.com. Security reports: use each repo's private vulnerability reporting as described in its SECURITY.md; do not post exploit details publicly.*
