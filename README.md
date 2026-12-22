@@ -170,7 +170,7 @@ Evidence Pack v2 → 离线验证（TS/WebCrypto 参考实现 与 纯 Python 标
    cd agent-supply && python -m pytest -q          # 544 passed，覆盖率约 97.8%
    cd agent-sandbox && python -m pytest -q         # 本地 Windows 368 passed，覆盖率约 97.1%
    cd omni-guard && node --test && npm run formal  # 75 tests；有界验证 92,160 状态 / 11 性质
-   cd omni-receipt && node --test                  # 239 tests；一致性 130/130
+   cd omni-receipt && node --test                  # 242 tests；一致性 130/130
    cd omni-evidence-demo && node demo/run.mjs      # 端到端 73 断言 + 6 篡改 + Python 复验
    ```
 3. 接入前先读「诚实边界」和 `SECURITY.md`。
@@ -224,8 +224,8 @@ Evidence Pack v2 → 离线验证（TS/WebCrypto 参考实现 与 纯 Python 标
 
 把「有界形式化验证的行动守卫」和「MCP 协议入口」焊成一个可验证的运行时层；`agent-supply` / `omni-receipt` 维持，`agent-sandbox` / `agent-deal` 冻结。
 
-- **[omni-guard 0.4.0](https://github.com/jiangyilun666/omni-guard)**：资源状态绑定审批（TOCTOU v2，`stateDigest` / `APPR_STATE_CHANGED`）；零依赖 MCP stdio server（`guard_evaluate` + `guard_verify`）；审批状态机形式化扩至 3 场景 / 12,592 sequences / 50,368 transitions / **9 invariants** / 3 negative controls；84 tests。
-- **[TrustGate 0.3.0](https://github.com/jiangyilun666/trustgate)**：可选 **verified-guard 层**，MCP 运行时在六层后执行 vendored omni-guard 0.4.0 内核；只能收紧（`GUARD_BLOCKED` 或升级为 `APPROVAL_REQUIRED`），证据绑定 attestation 与 guard config 摘要；`--guard` 从 policy 单源派生、验证器重派生拒绝漂移；Node/浏览器**和 Python** 都独立重算 guard 纯决策（Python `guard_eval.py` + 61 conformance vectors）；guard 的 approval/audit/MCP/value-taint 不在 Python 重放范围（写明）；demo 已启用，39 tests；启用 guard 时 MCP 层还暴露只读 `trustgate_guard_attestation` 元工具（网关本地应答、不转发、不计入证据），15 组有界组合矩阵证明 guard 只收紧/base deny 优先；[在线 Demo](https://aetherj.xin/trustgate/)。
+- **[omni-guard 0.5.0](https://github.com/jiangyilun666/omni-guard)**：资源状态绑定审批（TOCTOU v2，`stateDigest` / `APPR_STATE_CHANGED`）；零依赖 MCP stdio server（`guard_evaluate` + `guard_verify`）；审批状态机形式化扩至 3 场景 / 12,592 sequences / 50,368 transitions / **9 invariants** / 3 negative controls；84 tests。
+- **[TrustGate 0.4.0](https://github.com/jiangyilun666/trustgate)**：可选 **verified-guard 层**，MCP 运行时在六层后执行 vendored omni-guard 0.5.0 内核；只能收紧（`GUARD_BLOCKED` 或升级为 `APPROVAL_REQUIRED`），证据绑定 attestation 与 guard config 摘要；`--guard` 从 policy 单源派生、验证器重派生拒绝漂移；Node/浏览器**和 Python** 都独立重算 guard 纯决策（Python `guard_eval.py` + 72 conformance vectors）；guard 的 approval/audit/MCP/value-taint 不在 Python 重放范围（写明）；demo 已启用，42 tests；共享 tag-taint 模型把 policy tags/sequence 重表达为 guard tags/rules 并用 session labels 重算 L4 tag taint（base L4 仍权威，差分测试 7×6+自定义规则）；启用 guard 时 MCP 层还暴露只读 `trustgate_guard_attestation` 元工具（网关本地应答、不转发、不计入证据），15 组有界组合矩阵证明 guard 只收紧/base deny 优先；[在线 Demo](https://aetherj.xin/trustgate/)。
 - **边界**：形式化是**声明有限域上的有界模型检查**，不是通用证明；TrustGate 的 guard 层不回灌其跨调用 taint（签名审批在升级规则中被承认），`--guard` 单源派生消除配置漂移、显式 `--guard-config` 仍是独立配置（guard 只收紧不放宽）；两者都仍是未经第三方审计的 preview。详见 [omni-guard VERIFICATION.md](https://github.com/jiangyilun666/omni-guard/blob/main/VERIFICATION.md) 与 [TrustGate SPEC §10](https://github.com/jiangyilun666/trustgate/blob/main/SPEC.md)。
 
 ## 联系与许可
