@@ -243,7 +243,7 @@ Evidence Pack v2 → 离线验证（TS/WebCrypto 参考实现 与 纯 Python 标
 
 ### Evidweft — Trust & Evidence Fabric（新，2026-12-25）
 
-[**evidweft**](https://github.com/jiangyilun666/evidweft)（v0.1.1 预览）是把现有 Agent 证据（TrustGate、MCP 审计、通用工件）织成**可签名、内容寻址、可复算的 assurance certificate** 的元层：不是新闸门，不改 TrustGate/guard/sandbox/receipt；它回答“关于这个 Agent/动作，我到底能信什么、信多久、凭什么、出事了怎么办”。
+[**evidweft**](https://github.com/jiangyilun666/evidweft)（v0.1.2 预览）是把现有 Agent 证据（TrustGate、MCP 审计、通用工件）织成**可签名、内容寻址、可复算的 assurance certificate** 的元层：不是新闸门，不改 TrustGate/guard/sandbox/receipt；它回答“关于这个 Agent/动作，我到底能信什么、信多久、凭什么、出事了怎么办”。
 
 - **名字**：**Evidweft** = evidence + weft（织物的纬线）；已检查 npm `evidweft` 404、PyPI 404、GitHub 用户/仓库搜索 0、`@aetherj/evidweft` 404、web 搜索无同名产品、常见域名无解析；记录见 [NAMING.md](https://github.com/jiangyilun666/evidweft/blob/main/NAMING.md)（**非商标/法律检索**；未发 npm）。
 - **已实现**：`evidweft.certificate/v1`（证据内容寻址 + 可复算 claims + 保证向量 E0–E4/independence/freshness/coverage + assumptions/unknowns + policy 绑定 + Ed25519 + pinned key 验签）；适配器 trustgate（链/fingerprint/计数 + 可选签名→E3）、mcp-audit（结构/verdict/quarantine→E2，明确不重验原始工件/attestation）、generic（E1）；trust policy；过期/`assumes` drift；witness 签名检查点日志；delegation 链验证（root pin/衰减/过期）；commit/reveal 选择披露原语；人类可读报告（限制/反证/答辩槽位）；CLI + 11 tests + demo（pass/fail/stale/drift/witness 全部按预期）。
@@ -251,4 +251,4 @@ Evidence Pack v2 → 离线验证（TS/WebCrypto 参考实现 与 纯 Python 标
 - **组合定位**：只读适配器/证书层；未来可做 TrustGate 插件、OMNI 展示、omni-receipt/agent-supply/omni-guard/sandbox 适配器；不重造身份、策略、CA、审计、结算。
 - **边界**：预览未审计；证据≠真相；E2/E3 只保证工件完整性/签名/声明的不变量；**不重跑 TrustGate 决策 replay、不重验 MCP 审计 attestation/原始工件**；`independence` 为声明而非证明；witness 是本地签名日志（非分布式透明日志）；无撤回列表、无 ZK/加密、无 Python/浏览器打包验证器、暂无 omni-receipt/agent-supply 等适配器；演示密钥提交在 `examples/keys/`（仅 demo，生产禁用）；release key 离线持有、无 HSM/KMS/Sigstore；未发 npm；不声称“唯一/最强”。
 - **安全基线**：PVR、branch protection（required check `test`、1 review、conversation resolution、no force/delete、admin bypass retained）、secret scanning + push protection、CodeQL default（javascript-typescript）、Scorecard、gitleaks/semgrep/trivy/osv 工作流；CI/Security 绿（CodeQL 分析待最终确认）。
-- **发布**：<https://github.com/jiangyilun666/evidweft/releases/tag/v0.1.1>（prerelease；tarball + SHA256SUMS + Ed25519 manifest/sig + pub；release key 不入库）。v0.1.1 是硬化/诚实性修订（witness 无 pinned key 报错、delegation 非法 scope 不抛异常、TrustGate 未知 decision 拒绝、时间戳错误 E_TIME、generic 二进制 mediaType；明确 v0.1.x 是扁平证据集而非 DAG；11 tests）。v0.1.0 为初始 preview。
+- **发布**：<https://github.com/jiangyilun666/evidweft/releases/tag/v0.1.2>（prerelease；tarball + SHA256SUMS + Ed25519 manifest/sig + pub；release key 不入库）。v0.1.2 是文档一致性发布（无代码变更）；v0.1.1 是硬化/诚实性修订（witness 无 pinned key 报错、delegation 非法 scope 不抛异常、TrustGate 未知 decision 拒绝、时间戳错误 E_TIME、generic 二进制 mediaType；明确 v0.1.x 是扁平证据集而非 DAG；11 tests）。v0.1.0 为初始 preview。
