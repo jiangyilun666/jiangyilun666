@@ -196,3 +196,11 @@ The next phase focused only on the two components with the strongest technical m
 - Name checks recorded in `NAMING.md` (npm/PyPI/GitHub/web/domains; not trademark clearance). No npm publication; `private: true`; release assets signed with maintainer-held Ed25519 key outside repo. 11 tests + demo pass (v0.1.1; 10 at v0.1.0); 5 release assets uploaded/verified for v0.1.0, v0.1.1 and v0.1.2 (v0.1.2 docs-only; same 11 tests).
 - v0.1.1 hardening: witness requires pinned key; malformed delegation scope is an error not a throw; unknown TrustGate decision rejected; invalid timestamps → E_TIME; generic binary mediaType octet-stream; docs state flat evidence set (DAG roadmap).
 - Remaining limits: preview/unaudited; single maintainer key; witness independence not enforced; E2/E3 limited as documented; demo evidence synthetic; no third-party adoption yet.
+
+### Addendum 5 (2026-12-25): Evidweft 0.2.0 / 0.2.1
+
+- New adapters: agent-supply (E2/E3 Ed25519), omni-receipt (E2; E3 only embedded agent-supply Ed25519; ES256/timestamp NOT verified), omni-guard (E2; E3 unsupported), agent-sandbox (E2; E3 unsupported). E2/E3 matrix documented in SPEC §15.1 / README.
+- Revocation: signed list + pinned key; no online/gossip/freshness oracle. Counter-evidence: signed rebuttal; open rebuttal rejects; no adjudication. Claim relations DAG: cycles/refs rejected; contradicts disputed; policy flags. Witness quorum: distinct witnesses threshold; transparency log: Merkle roots, signed chained checkpoints, inclusion proof, witness cosignature threshold; **no light-client consistency proof/gossip**.
+- Python (stdlib) verifier subset and browser verifier harness (module run under Node; real-browser not automated); **not independent audits**. Conformance: 16/16 mutants rejected; **no third-party run/certification**.
+- Sigstore: manual keyless cosign workflow succeeded for v0.2.0 and v0.2.1; `*.cosign.bundle` attached & verified in-workflow. npm publish **NOT done**: npm credentials unavailable (`npm whoami` ENEEDAUTH); `private: true`; manual OIDC trusted-publishing workflow provided; **no npm provenance**. Release manifest signed with maintainer-held Ed25519 key outside repo (no HSM/KMS).
+- v0.2.1 removes accidentally committed `__pycache__`; 18 tests; 6 release assets for v0.2.1.
