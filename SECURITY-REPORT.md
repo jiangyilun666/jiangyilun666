@@ -204,3 +204,10 @@ The next phase focused only on the two components with the strongest technical m
 - Python (stdlib) verifier subset and browser verifier harness (module run under Node; real-browser not automated); **not independent audits**. Conformance: 16/16 mutants rejected; **no third-party run/certification**.
 - Sigstore: manual keyless cosign workflow succeeded for v0.2.0 and v0.2.1; `*.cosign.bundle` attached & verified in-workflow. npm publish **NOT done**: npm credentials unavailable (`npm whoami` ENEEDAUTH); `private: true`; manual OIDC trusted-publishing workflow provided; **no npm provenance**. Release manifest signed with maintainer-held Ed25519 key outside repo (no HSM/KMS).
 - v0.2.1 removes accidentally committed `__pycache__`; 18 tests; 6 release assets for v0.2.1.
+
+### Addendum 6 (2026-12-25): Evidweft 0.3.0 — external-validation / standards kit
+
+- Added language-neutral verifier conformance kit (`conformance/verifier-contract.md`, 10 cases, `verifier-harness.mjs`); Node core 8/8 & extended 10/10, Python core 8/8. CI builds cases and runs harness.
+- External validation ledger `EXTERNAL-VALIDATION.md`: **0 independent third-party runs/audits/implementations**; maintainer self-runs not counted. Public call issue #3; External verification report / Spec feedback issue templates.
+- DSSE/in-toto interop implemented (`dsse-export`/`dsse-verify`, `urn:evidweft:certificate:v1`, DSSE PAE, subject digest = cert digest). `standards/interop-profile.md` and `engagement-plan.md` are **candidate, not submitted/registered**; W3C VC is proposal only; no third-party in-toto run.
+- v0.3.0 release (6 assets incl. keyless Sigstore bundle); Sigstore workflow success; 19 tests; CI/Security/Scorecard/CodeQL green. npm still NOT published (no credentials; `private: true`); no npm provenance. External validation remains empty by design until a third party submits.
