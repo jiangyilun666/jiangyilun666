@@ -298,11 +298,11 @@ Evidence Pack v2 → 离线验证（TS/WebCrypto 参考实现 与 纯 Python 标
   - `trustgate` 新增 `ci.yml`：Node 20/22/24 矩阵 + `node --test`（48 tests）+ Node/Python 双验证 + tamper 负向 + 站点构建；纳入 `all-green`。
   - `mcp-tool-poisoning-audit` 的 `reference.yml`：固定 agent-supply SHA；tests + evidence verify + benchmark + deterministic regen；`all-green` 强制。
 - **跨仓库契约 job**：`evidweft` CI 新增 `cross-repo`：固定 checkout TrustGate / middleware / audit / agent-supply 的 commit SHA，真实跑 middleware E2E（不 skip）+ audit tests/benchmark/evidence verify；`all-green` 需 `test`（Node 22/24 矩阵）+ `cross-repo`；每日 cron 也跑。
-- **矩阵补齐**：`trustgate` Node 20/22/24；`trustgate-middleware`、`evidweft` Node 22/24；`agent-contract` Linux/Windows/macOS × 3.10–3.12（macOS 3.10 因 runner 长时间排队而 exclude；3.10 仍覆盖 Linux/Windows，3.11/3.12 覆盖 macOS）；`omni` 保留 typecheck/test/docs/machines/build/e2e-mock/a11y/gitleaks 全套；`agent-deal` 保留 2 OS × 3 版本 + coverage 95 + release check。
+- **矩阵补齐**：`trustgate` Node 20/22/24；`trustgate-middleware`、`evidweft` Node 22/24；`agent-contract` Linux/Windows × 3.10–3.12 + macOS 3.12（macOS 3.10/3.11 runner 在 2026-12-27 长时间排队，exclude；3.10/3.11 仍覆盖 Linux/Windows；macOS 由 3.12 覆盖）；`omni` 保留 typecheck/test/docs/machines/build/e2e-mock/a11y/gitleaks 全套；`agent-deal` 保留 2 OS × 3 版本 + coverage 95 + release check。
 - **文档/站点仓库也有验证**：`profile-readme` 加 `scripts/ci_check.py`（UTF-8、冲突标记、本地链接、脚本编译）；`omni-trust-site` 加 `scripts/check_site.py`（本地 href/src 解析、HTML/JS/XML UTF-8、feed XML、冲突标记）+ `node --check *.js`。
 - **实话/边界**：
   - `all-green` 是“流程不变量”，不是“永远不出错”；外部服务/runner 故障仍可能让 CI 红；
   - 跨仓 job 固定 SHA，上游新提交要等夜间/手动更新 pin 才会进入；PR 只验证本仓 + 固定的跨仓组合；
-  - `agent-contract` 的 macOS 3.10 当前不跑（runner 排队 30+ 分钟）——已明示，不是“全矩阵”；
+  - `agent-contract` 的 macOS 3.10/3.11 当前不跑（runner 排队 30–60+ 分钟）——已明示，不是“全矩阵”；3.10/3.11 仍覆盖 Linux/Windows，macOS 只保留 3.12；
   - Node 22/24 矩阵已覆盖 trustgate/middleware/evidweft；其余零依赖 JS 仓库仍 Node 24 单点；
   - 自红队 16 mutants / 外部 verifier 10 cases 仍不是第三方验证；外部验证台账 0、npm 未发布不变。
