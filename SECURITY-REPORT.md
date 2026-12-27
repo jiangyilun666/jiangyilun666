@@ -232,3 +232,7 @@ The next phase focused only on the two components with the strongest technical m
 ### Addendum 10 (2026-12-27): Evidweft 0.6.0 — Python parity for witness & transparency
 
 - Added stdlib `witness_verify.py` (witness log/quorum) and `transparency_verify.py` (full log + cosignatures + inclusion + consistency proof); conformance parity 13; self-red-team 19/19; external kit 10 cases; tests 23; external ledger 0; PR #7 merged via all-green; release v0.6.0 assets + Sigstore bundle. Python still omits assumptions/unknowns text; browser real-automation/hosted page, audit env-read/raw attestation, signing adapters, plugin sandbox, OMNI Electron CI, agent-deal, lock/SBOM/fuzz remain.
+
+### Addendum 11 (2026-12-27): ATS env-read closure + Evidweft 0.6.1
+
+- agent-supply 1.0.1 adds optional skill `env_read` + AST `ast-env-read`; mcp-tool-poisoning-audit benchmark closes gap-env-read (accuracy 1.00, evasion 1.00; historical 1.0.0 results/evidence labeled). audit pins 1.0.1; evidweft pins agent-supply `0588d96`, audit `4d2b772`; release v0.6.1. Static analysis only; dynamic/obfuscated env access can evade.
