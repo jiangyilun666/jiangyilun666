@@ -284,3 +284,25 @@ Evidence Pack v2 → 离线验证（TS/WebCrypto 参考实现 与 纯 Python 标
 - **两套数字分开**：README/SPEC/conformance/THREAT 明确 **self-red-team = 16 mutants**（`conformance/run.mjs`，维护者运行）vs **external verifier conformance kit = 10 cases（8 core + 2 extended；Node 8/8 core、10/10 extended；Python 8/8 core）**；两者都不是审计；外部验证台账仍 **0 第三方**。
 - conformance README 测试数 18→19；`At 0.2.0` 等历史措辞清理；release v0.3.1 重新构建 6 资产（含 Sigstore bundle）；Sigstore workflow 重新运行。无代码/格式/测试变更（19 tests 全过）。
 - 修复后验证：无 0.1.x 遗留矛盾（仅 CHANGELOG 历史条目保留）；npm 仍未发布（无凭证）；外部验证仍 0。
+
+
+### CI 全量门禁（2026-12-27）：17 个仓库的 `all-green` 硬门禁
+
+**目标**：每次 PR / 推送 main 都自动跑该仓库的全量验证；**任何失败、取消、跳过都不能合入**；管理员也不能绕过。
+
+- **统一聚合门禁 `all-green`**：17 个仓库（含 `profile-readme` 与 `omni-trust-site`）的 CI 都新增固定名 `all-green` job：显式检查所有必需 job 的 `needs.*.result === 'success'`；`skipped`/`cancelled`/`failure` 一律失败；不再允许 `continue-on-error` 蒙混。
+- **分支保护**：默认分支 required check 统一为 `all-green`，`strict=true`、`enforce_admins=true`（管理员无绕过）、conversation resolution、no force/delete；**required approving review count = 0**（单人维护者无法给自己 approve；PR 仍是必须的，检查不通过无法合并。若增加第二维护者，再调回 1）。
+- **触发与取消**：push main / pull_request / workflow_dispatch / 每日错峰 cron（夜间全量）；`cancel-in-progress` 仅对 PR 生效，main / release 不被取消。
+- **真实 E2E 不再 skip**：
+  - `trustgate-middleware` CI 改成 `test`（standalone，Node 22/24 矩阵）+ `integration`：checkout **固定 SHA 的 TrustGate**，设 `REQUIRE_TRUSTGATE=1`，缺 TrustGate 直接失败；E2E 2/2 必须真实运行。
+  - `trustgate` 新增 `ci.yml`：Node 20/22/24 矩阵 + `node --test`（48 tests）+ Node/Python 双验证 + tamper 负向 + 站点构建；纳入 `all-green`。
+  - `mcp-tool-poisoning-audit` 的 `reference.yml`：固定 agent-supply SHA；tests + evidence verify + benchmark + deterministic regen；`all-green` 强制。
+- **跨仓库契约 job**：`evidweft` CI 新增 `cross-repo`：固定 checkout TrustGate / middleware / audit / agent-supply 的 commit SHA，真实跑 middleware E2E（不 skip）+ audit tests/benchmark/evidence verify；`all-green` 需 `test`（Node 22/24 矩阵）+ `cross-repo`；每日 cron 也跑。
+- **矩阵补齐**：`trustgate` Node 20/22/24；`trustgate-middleware`、`evidweft` Node 22/24；`agent-contract` Linux/Windows/macOS × 3.10–3.12（macOS 3.10 因 runner 长时间排队而 exclude；3.10 仍覆盖 Linux/Windows，3.11/3.12 覆盖 macOS）；`omni` 保留 typecheck/test/docs/machines/build/e2e-mock/a11y/gitleaks 全套；`agent-deal` 保留 2 OS × 3 版本 + coverage 95 + release check。
+- **文档/站点仓库也有验证**：`profile-readme` 加 `scripts/ci_check.py`（UTF-8、冲突标记、本地链接、脚本编译）；`omni-trust-site` 加 `scripts/check_site.py`（本地 href/src 解析、HTML/JS/XML UTF-8、feed XML、冲突标记）+ `node --check *.js`。
+- **实话/边界**：
+  - `all-green` 是“流程不变量”，不是“永远不出错”；外部服务/runner 故障仍可能让 CI 红；
+  - 跨仓 job 固定 SHA，上游新提交要等夜间/手动更新 pin 才会进入；PR 只验证本仓 + 固定的跨仓组合；
+  - `agent-contract` 的 macOS 3.10 当前不跑（runner 排队 30+ 分钟）——已明示，不是“全矩阵”；
+  - Node 22/24 矩阵已覆盖 trustgate/middleware/evidweft；其余零依赖 JS 仓库仍 Node 24 单点；
+  - 自红队 16 mutants / 外部 verifier 10 cases 仍不是第三方验证；外部验证台账 0、npm 未发布不变。
