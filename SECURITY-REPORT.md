@@ -228,3 +228,7 @@ The next phase focused only on the two components with the strongest technical m
 
 - Pure-Python P-256 (stdlib only) + keyring adapter parity for omni-receipt (supply Ed25519 + receipt/approval/guard-anchor/witness ES256 + threshold); facts/grade compared; RFC3161 still unverified; legacy single-key supply-only.
 - Conformance parity 8; self-red-team 19/19; external kit 10 cases; tests 23; external ledger 0; PR #6 merged via all-green; release v0.5.0 assets + Sigstore bundle. Still omitted from Python: witness/transparency/assumptions; real-browser automation; audit env-read/raw attestation; plugin sandbox; OMNI Electron CI; agent-deal; lock/SBOM/fuzz.
+
+### Addendum 10 (2026-12-27): Evidweft 0.6.0 — Python parity for witness & transparency
+
+- Added stdlib `witness_verify.py` (witness log/quorum) and `transparency_verify.py` (full log + cosignatures + inclusion + consistency proof); conformance parity 13; self-red-team 19/19; external kit 10 cases; tests 23; external ledger 0; PR #7 merged via all-green; release v0.6.0 assets + Sigstore bundle. Python still omits assumptions/unknowns text; browser real-automation/hosted page, audit env-read/raw attestation, signing adapters, plugin sandbox, OMNI Electron CI, agent-deal, lock/SBOM/fuzz remain.
