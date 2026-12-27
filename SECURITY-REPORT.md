@@ -223,3 +223,8 @@ The next phase focused only on the two components with the strongest technical m
 
 - Counter-evidence signed resolutions (pinned resolver key; accepted/rejected/conflict; no auto truth/appeal); revocation freshness (`nextUpdateAt`/`--revocation-max-age`) + delegation revocation list; RFC6962 consistency proofs + local equivocation detection (no gossip transport); omni-receipt ES256 via pinned keyring (supply Ed25519 + receipt/approval/guard-anchor/evidenced-witness ES256 + threshold; RFC3161 not verified); Python adds revocation/counter-evidence/resolution + standalone DSSE verifier (still omits omni-receipt/witness/transparency/assumptions).
 - Docs consistency gate (`scripts/check-docs.mjs`), nightly unpinned upstream-heads drift workflow, refreshed pins. Tests 23; self-red-team 19/19 + 7 parity; external kit 10 cases; external ledger 0. PR #5 merged via all-green; release v0.4.0 assets + Sigstore bundle. npm unpublished; no HSM/KMS; no third-party audit. Limits updated in SPEC §17 / THREAT T29–T32.
+
+### Addendum 9 (2026-12-27): Evidweft 0.5.0 — Python parity for omni-receipt ES256
+
+- Pure-Python P-256 (stdlib only) + keyring adapter parity for omni-receipt (supply Ed25519 + receipt/approval/guard-anchor/witness ES256 + threshold); facts/grade compared; RFC3161 still unverified; legacy single-key supply-only.
+- Conformance parity 8; self-red-team 19/19; external kit 10 cases; tests 23; external ledger 0; PR #6 merged via all-green; release v0.5.0 assets + Sigstore bundle. Still omitted from Python: witness/transparency/assumptions; real-browser automation; audit env-read/raw attestation; plugin sandbox; OMNI Electron CI; agent-deal; lock/SBOM/fuzz.
